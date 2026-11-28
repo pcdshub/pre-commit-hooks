@@ -18,11 +18,11 @@ repos:
     -   id: debug-statements
 
 -   repo: https://github.com/pycqa/flake8.git
-    rev: 3.7.9
+    rev: 7.5.0
     hooks:
     -   id: flake8
 
--   repo: https://github.com/timothycrosley/isort.git
-    rev: 4.3.21-2
+-   repo: https://github.com/PyCQA/isort.git
+    rev: 9.0.2
     hooks:
     -   id: isort
