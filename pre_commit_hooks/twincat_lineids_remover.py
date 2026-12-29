@@ -4,7 +4,7 @@ import argparse
 
 
 def fix_file(filename):
-    with open(filename, "r", encoding="utf-8") as fd:
+    with open(filename, "r", encoding="utf-8", newline="") as fd:
         original_lines = fd.readlines()
     new_lines = []
     changed = False
@@ -17,7 +17,7 @@ def fix_file(filename):
 
     if changed:
         print(f"Fixing {filename}")
-        with open(filename, "w", encoding="utf-8") as fd:
+        with open(filename, "w", encoding="utf-8", newline="") as fd:
             fd.write("".join(new_lines))
 
 
