@@ -1,9 +1,13 @@
 import argparse
+import io
 
 from lxml import etree
 
 
 def structured_text_formatter(path: str, lines: int = 1) -> None:
+    # lxml writes LF line endings, so remember if the file used CRLF.
+    with open(path, "rb") as fd:
+        crlf = b"\r\n" in fd.read()
     root = etree.parse(path).getroot()
     sect = root.xpath(".//Declaration|.//Implementation/ST")
     if len(sect) == 0:
@@ -15,7 +19,13 @@ def structured_text_formatter(path: str, lines: int = 1) -> None:
             section.text = etree.CDATA(newlines + section.text.strip("\n") + newlines)
         except AttributeError:
             pass
-    etree.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+    if crlf:
+        buffer = io.BytesIO()
+        etree.ElementTree(root).write(buffer, encoding="utf-8", xml_declaration=True)
+        with open(path, "wb") as fd:
+            fd.write(buffer.getvalue().replace(b"\n", b"\r\n"))
+    else:
+        etree.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
 def main():
